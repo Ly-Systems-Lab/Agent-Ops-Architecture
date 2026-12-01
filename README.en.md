@@ -4,7 +4,7 @@
 
 🔗 **The trio** · [🔭 Blueprint (this repo)](https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture) · [🧠 Control plane · WeCom-Bridge](https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge) · [🔌 Data plane · Edge-Hub](https://github.com/Ly-Systems-Lab/Agent-Ops-Edge-Hub)
 
-This repository is the **blueprint** of the Agent Ops trio. It contains **documentation only — no code**.
+This repository is the **blueprint** of the Agent Ops trio. It contains **documentation plus a static showcase site — no code**.
 It answers *why the system is shaped this way*, not *how to install it*.
 
 > 📄 The detailed documents are written in Chinese (the primary audience).
@@ -62,6 +62,8 @@ and physical devices can all interoperate on a thin layer of gates and audit tra
 | **Control plane** · Multiple agents in one group (Claude Code / Codex / OpenCode / DSH …) plus a model-only Q&A seat (DeepSeek), across WeCom and Feishu | [▶ Watch](https://www.bilibili.com/video/BV1LBW167Epz) |
 | **Control plane** · Hot-switching between three platforms (WeCom / Feishu / Slack) — another door, the same agent | [▶ Watch](https://www.bilibili.com/video/BV1U7WB6mEVD) |
 | **Graceful degradation** · Circuit-breaker probe → direct fallback → self-recovery, with the device never noticing | [▶ Watch](https://www.bilibili.com/video/BV1UDh169E3s) |
+
+🔭 **Online showcase** · [Understand it in a minute → why it is built this way → what we want to leave behind →](https://ly-systems-lab.github.io/Agent-Ops-Architecture/) (Chinese)
 
 🖼️ **Screenshot gallery** · [Multi-device control receipts / local Windows work / edge alerts →](docs/showcase/README.md)
 

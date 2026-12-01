@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent-Ops · 分布式 Agent 编排规范</title>
+  <meta name="description" content="一个人，指挥一支 AI 团队，驱动无数物理节点。Agent-Ops 是一套跨越数字与物理边界的分布式 Agent 编排规范。">
+  <meta name="theme-color" content="#071018">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Agent-Ops · 分布式 Agent 编排规范">
+  <meta property="og:description" content="控制面让人指挥 Agent，数据面让 Agent 指挥设备。三块可拆装的底座，全量开源。">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#top">跳到正文</a>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="topnav">
+    <div class="wrap topnav-inner">
+      <a class="brand" href="#top" aria-label="Agent-Ops 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="7" cy="24" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="25" cy="24" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 11 L8.5 20 M16 11 L23.5 20" stroke="currentColor" stroke-width="1.1" fill="none"/>
+          <circle cx="16" cy="7" r="1.4" fill="currentColor"/>
+        </svg>
+        <span class="brand-text">AGENT-OPS<small>总蓝图 · BLUEPRINT</small></span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a href="#layer-1" data-nav="layer-1">01 认识</a>
+        <a href="#layer-2" data-nav="layer-2">02 为什么</a>
+        <a href="#layer-3" data-nav="layer-3">03 去向</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-github" href="https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture" target="_blank" rel="noopener" aria-label="GitHub 仓库">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <aside class="layer-rail" aria-label="层级导航">
+    <a href="#layer-1" data-rail="layer-1" title="第一层 · 认识"><span class="rail-dot"></span><span class="rail-label">01</span></a>
+    <a href="#layer-2" data-rail="layer-2" title="第二层 · 为什么"><span class="rail-dot"></span><span class="rail-label">02</span></a>
+    <a href="#layer-3" data-rail="layer-3" title="第三层 · 去向"><span class="rail-dot"></span><span class="rail-label">03</span></a>
+  </aside>
+
+  <main>
+    <!-- ══════════════════════════════════════════════════════════
+         首屏 · HERO
+         ══════════════════════════════════════════════════════════ -->
+    <section id="top" class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="eyebrow hero-enter" style="--d:0ms"><span class="live-dot"></span> DISTRIBUTED AGENT ORCHESTRATION · 总蓝图</p>
+
+        <h1 class="hero-enter" style="--d:80ms">
+          一个人，<br>
+          <span class="accent">指挥一支 AI 团队</span>，<br>
+          驱动无数物理节点。
+        </h1>
+
+        <p class="hero-sub hero-enter" style="--d:160ms">
+          Agent-Ops 是一套跨越数字与物理边界的分布式 Agent 编排规范 ——
+          控制面让人指挥 Agent，数据面让 Agent 指挥设备。
+        </p>
+
+        <div class="hero-meta hero-enter" style="--d:220ms" aria-label="关键数字">
+          <span>3 个仓</span><i></i>
+          <span>4 个插件轴</span><i></i>
+          <span>3 台已验证设备</span><i></i>
+          <span>全量开源</span>
+        </div>
+
+        <div class="panorama-frame hero-enter" style="--d:300ms">
+          <div class="frame-bar">
+            <span class="frame-dot"></span>
+            <span class="frame-id">FIG. 01</span>
+            <span class="frame-title">AGENT-OPS PANORAMA</span>
+            <span class="frame-live">LIVE</span>
+          </div>
+          <p class="sr-only">全景架构：人 → 聊天平台 → 控制面 → Agent → 数据面 → 设备；回执沿原路返回。Agent 之间没有直接连线。</p>
+
+          <svg class="panorama" viewBox="0 0 1460 640" role="img" aria-labelledby="pano-title pano-desc">
+            <title id="pano-title">Agent-Ops 全景架构</title>
+            <desc id="pano-desc">人通过聊天平台进入控制面，控制面调度 Agent，Agent 通过数据面指挥设备；回执沿原路返回。Agent 之间没有直接连线。</desc>
+            <defs>
+              <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill="#38BDF8"/>
+              </marker>
+              <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill="#F59E0B"/>
+              </marker>
+              <pattern id="pano-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M32 0 H0 V32" fill="none" stroke="rgba(56,189,248,.06)" stroke-width="1"/>
+              </pattern>
+              <linearGradient id="node-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0C2035"/>
+                <stop offset="100%" stop-color="#081422"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="1460" height="640" fill="url(#pano-grid)" opacity=".7"/>
+
+            <text x="40" y="54" class="svg-kicker">DIGITAL WORLD · 数字世界</text>
+            <text x="1150" y="54" class="svg-kicker">PHYSICAL WORLD · 物理世界</text>
+            <line x1="1020" y1="80" x2="1020" y2="480" class="boundary"/>
+            <text x="1032" y="100" class="svg-note">边界 / BOUNDARY</text>
+
+            <!-- 云 -->
+            <g class="node node-cloud" transform="translate(760,90)">
+              <rect width="220" height="62" rx="10"/>
+              <text x="16" y="24" class="node-kicker">CLOUD · 模型推理</text>
+              <text x="16" y="46" class="node-title-sm">大模型 / 本地模型</text>
+            </g>
+            <path d="M870 152 V232" class="flow dotted" marker-end="url(#arrow-cyan)"/>
+
+            <!-- 人 -->
+            <g class="node node-human" transform="translate(40,270)">
+              <rect width="120" height="100" rx="10"/>
+              <text x="16" y="24" class="node-kicker">HUMAN</text>
+              <text x="16" y="52" class="node-title">人</text>
+              <text x="16" y="72" class="node-sub">收口可委派</text>
+              <text x="16" y="88" class="node-sub">仲裁在人</text>
+            </g>
+
+            <!-- 聊天平台 -->
+            <g class="node node-platform" transform="translate(220,260)">
+              <rect width="200" height="120" rx="10"/>
+              <text x="16" y="24" class="node-kicker">ENTRY</text>
+              <text x="16" y="52" class="node-title">聊天平台</text>
+              <text x="16" y="74" class="node-sub">企微 · 飞书 · Slack</text>
+              <text x="16" y="90" class="node-sub">钉钉 · 官方 CLI</text>
+            </g>
+
+            <!-- 控制面 -->
+            <g class="node node-control" transform="translate(480,250)">
+              <rect width="220" height="140" rx="10"/>
+              <text x="16" y="24" class="node-kicker">CONTROL PLANE</text>
+              <text x="16" y="52" class="node-title">控制面</text>
+              <text x="16" y="74" class="node-sub">审批闸门 · 流式 · 留痕</text>
+              <text x="16" y="92" class="node-sub">人 ⇄ Agent 的总线</text>
+            </g>
+
+            <!-- Agent -->
+            <g class="node node-agent" transform="translate(760,240)">
+              <rect width="240" height="160" rx="10"/>
+              <text x="16" y="24" class="node-kicker">AGENT · BRAIN</text>
+              <text x="16" y="52" class="node-title">Agent</text>
+              <text x="16" y="74" class="node-sub">工作区 + 记忆 + 大脑</text>
+              <text x="16" y="92" class="node-sub">Claude Code · Codex</text>
+              <text x="16" y="108" class="node-sub">OpenCode · DSH</text>
+              <g class="agent-tabs" transform="translate(168,14)">
+                <rect x="0" y="0" width="18" height="18" rx="4"/><text x="9" y="12">A</text>
+                <rect x="22" y="0" width="18" height="18" rx="4"/><text x="31" y="12">B</text>
+                <rect x="44" y="0" width="18" height="18" rx="4"/><text x="53" y="12">C</text>
+              </g>
+            </g>
+
+            <!-- 数据面 -->
+            <g class="node node-data" transform="translate(1040,250)">
+              <rect width="200" height="140" rx="10"/>
+              <text x="16" y="24" class="node-kicker">DATA PLANE</text>
+              <text x="16" y="52" class="node-title">数据面</text>
+              <text x="16" y="74" class="node-sub">MQTT 总线 · ACL · 适配器</text>
+              <text x="16" y="92" class="node-sub">Agent ⇄ 物理世界的总线</text>
+            </g>
+
+            <!-- 设备 -->
+            <g class="node node-device" transform="translate(1270,210)">
+              <rect width="150" height="50" rx="8"/>
+              <text x="12" y="20" class="node-kicker">DEVICE</text>
+              <text x="12" y="38" class="node-title-sm">P4 触控面板</text>
+            </g>
+            <g class="node node-device" transform="translate(1270,280)">
+              <rect width="150" height="50" rx="8"/>
+              <text x="12" y="20" class="node-kicker">DEVICE</text>
+              <text x="12" y="38" class="node-title-sm">小电视</text>
+            </g>
+            <g class="node node-device" transform="translate(1270,350)">
+              <rect width="150" height="50" rx="8"/>
+              <text x="12" y="20" class="node-kicker">DEVICE</text>
+              <text x="12" y="38" class="node-title-sm">具身小车</text>
+            </g>
+            <text x="1270" y="425" class="svg-note">未来执行器 · 传感器 / 机械臂</text>
+
+            <!-- 主链路 -->
+            <path d="M160 320 H212" class="flow" marker-end="url(#arrow-cyan)"/>
+            <path d="M420 320 H472" class="flow" marker-end="url(#arrow-cyan)"/>
+            <path d="M700 320 H752" class="flow" marker-end="url(#arrow-cyan)"/>
+            <path d="M1000 320 H1032" class="flow" marker-end="url(#arrow-cyan)"/>
+            <path d="M1240 320 H1256" class="flow"/>
+            <path d="M1256 235 V375" class="flow"/>
+            <path d="M1256 235 H1262" class="flow" marker-end="url(#arrow-cyan)"/>
+            <path d="M1256 305 H1262" class="flow" marker-end="url(#arrow-cyan)"/>
+            <path d="M1256 375 H1262" class="flow" marker-end="url(#arrow-cyan)"/>
+
+            <path d="M160 320 H212" class="flow-pulse"/>
+            <path d="M420 320 H472" class="flow-pulse"/>
+            <path d="M700 320 H752" class="flow-pulse"/>
+            <path d="M1000 320 H1032" class="flow-pulse"/>
+
+            <text x="186" y="308" class="svg-mini" text-anchor="middle">意图</text>
+            <text x="446" y="308" class="svg-mini" text-anchor="middle">@</text>
+            <text x="726" y="308" class="svg-mini" text-anchor="middle">审批</text>
+            <text x="1016" y="308" class="svg-mini" text-anchor="middle">指令</text>
+            <text x="1256" y="206" class="svg-mini" text-anchor="middle">动作</text>
+
+            <!-- Agent 之间没有连线 -->
+            <path d="M760 208 H1000" class="bracket"/>
+            <path d="M760 208 V220" class="bracket"/>
+            <path d="M1000 208 V220" class="bracket"/>
+            <text x="880" y="196" class="svg-note" text-anchor="middle">Agent 之间没有连线 —— 设计如此</text>
+
+            <!-- 回执 -->
+            <path d="M1345 425 V478 H100 V378" class="return" marker-end="url(#arrow-amber)"/>
+            <text x="720" y="468" class="svg-note-amber" text-anchor="middle">回执 · 状态 · 留痕</text>
+
+            <!-- 总蓝图带 -->
+            <rect x="40" y="510" width="1380" height="86" rx="12" class="blueprint-band"/>
+            <text x="70" y="542" class="svg-band-kicker">SHARED CONVENTIONS · 总蓝图</text>
+            <text x="70" y="568" class="svg-band-title">同一个 Agent 概念 · 同一条收口原则 · 同一条留痕要求</text>
+            <text x="1390" y="568" class="svg-band-note" text-anchor="end">三件套都在这层约定里</text>
+          </svg>
+
+          <!-- 移动端简化视图 -->
+          <div class="panorama-mobile" aria-hidden="true">
+            <div class="pm-node"><span>HUMAN</span><strong>人</strong><small>意图 · 决策 · 底线</small></div>
+            <div class="pm-link">↓</div>
+            <div class="pm-node"><span>ENTRY</span><strong>聊天平台</strong><small>企微 · 飞书 · Slack · 钉钉</small></div>
+            <div class="pm-link">↓</div>
+            <div class="pm-node"><span>CONTROL PLANE</span><strong>控制面</strong><small>审批闸门 · 流式 · 留痕</small></div>
+            <div class="pm-link">↓</div>
+            <div class="pm-node"><span>AGENT · BRAIN</span><strong>Agent</strong><small>工作区 + 记忆 + 大脑</small></div>
+            <div class="pm-link">↓</div>
+            <div class="pm-node"><span>DATA PLANE</span><strong>数据面</strong><small>MQTT 总线 · ACL · 适配器</small></div>
+            <div class="pm-link">↓</div>
+            <div class="pm-node"><span>BODY</span><strong>设备</strong><small>P4 平板 · 小电视 · 具身小车</small></div>
+            <div class="pm-return">↑ 回执 · 状态 · 留痕沿原路返回</div>
+          </div>
+        </div>
+
+        <div class="hero-actions hero-enter" style="--d:380ms">
+          <a class="layer-btn" href="#layer-1">
+            <span class="lb-num">01</span>
+            <span class="lb-body"><strong>认识 Agent-Ops</strong><small>60 秒看懂三件套</small></span>
+            <span class="lb-arrow">→</span>
+          </a>
+          <a class="layer-btn" href="#layer-2">
+            <span class="lb-num">02</span>
+            <span class="lb-body"><strong>为什么这样设计</strong><small>痛点 · 选型 · 横向对比</small></span>
+            <span class="lb-arrow">→</span>
+          </a>
+          <a class="layer-btn" href="#layer-3">
+            <span class="lb-num">03</span>
+            <span class="lb-body"><strong>我们要去哪</strong><small>理念 · 开源 · 演进</small></span>
+            <span class="lb-arrow">→</span>
+          </a>
+        </div>
+
+        <a class="scroll-hint hero-enter" style="--d:460ms" href="#layer-1"><span></span>向下 · 进入第一层</a>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         第一层 · 认识
+         ══════════════════════════════════════════════════════════ -->
+    <section id="layer-1" class="layer">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <div class="layer-index" aria-hidden="true">01</div>
+          <div>
+            <p class="kicker">LAYER 01 · ORIENTATION</p>
+            <h2>60 秒，看懂三件套</h2>
+            <p class="lead">不是另一个 AI 产品，而是三块可以拆装的底座：一块定规矩，一块管指挥，一块管动作。</p>
+          </div>
+        </header>
+
+        <div class="three-piece-grid">
+          <article class="piece-card reveal">
+            <div class="piece-top"><span class="piece-tag">BLUEPRINT</span><span class="status">文档 · CC BY 4.0</span></div>
+            <h3>总蓝图</h3>
+            <p class="piece-one">云、边、端怎么分层；人站在哪；降级怎么算。</p>
+            <ul class="piece-list">
+              <li>同一个 Agent 概念：工作区 + 记忆 + 大脑</li>
+              <li>同一条收口原则：路由可以委派，仲裁不可委派</li>
+              <li>同一条留痕要求：谁点的、跑了什么、结果如何</li>
+            </ul>
+            <a class="card-link" href="https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture" target="_blank" rel="noopener">Agent-Ops-Architecture ↗</a>
+          </article>
+
+          <article class="piece-card reveal" style="--d:80ms">
+            <div class="piece-top"><span class="piece-tag">CONTROL PLANE</span><span class="status">已公开 · Apache-2.0</span></div>
+            <h3>控制面</h3>
+            <p class="piece-one">把聊天平台变成 Agent 的调度台：流式交互、进度管控、权限拦截。</p>
+            <ul class="piece-list">
+              <li>手机在哪，工作台就在哪</li>
+              <li>危险动作弹卡：允许 / 拒绝 / 留痕</li>
+              <li>换平台不动内核：企微 / 飞书 / Slack</li>
+            </ul>
+            <a class="card-link" href="https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge" target="_blank" rel="noopener">Agent-Ops-WeCom-Bridge ↗</a>
+          </article>
+
+          <article class="piece-card reveal" style="--d:160ms">
+            <div class="piece-top"><span class="piece-tag">DATA PLANE</span><span class="status">已公开 · Apache-2.0</span></div>
+            <h3>数据面</h3>
+            <p class="piece-one">把 Agent 的意图变成设备的真实动作：主题隔离、幂等、回执、端侧自治。</p>
+            <ul class="piece-list">
+              <li>设备用本来的协议接入：MQTT / HTTP</li>
+              <li>独立凭据 + 按主题收窄授权</li>
+              <li>主服务器挂了，设备不变砖</li>
+            </ul>
+            <a class="card-link" href="https://github.com/Ly-Systems-Lab/Agent-Ops-Edge-Hub" target="_blank" rel="noopener">Agent-Ops-Edge-Hub ↗</a>
+          </article>
+        </div>
+
+        <div class="flow-block reveal">
+          <div class="block-head">
+            <p class="kicker">ONE SENTENCE → ONE ACTION</p>
+            <h3>一句话，怎么变成动作？</h3>
+          </div>
+          <ol class="flow-steps">
+            <li>
+              <span class="step-num">01</span>
+              <strong>你在聊天里 @ 一个 Agent</strong>
+              <p>意图从你待着的地方出发 —— 不需要公网 IP，也不需要一台专用服务器。</p>
+            </li>
+            <li>
+              <span class="step-num">02</span>
+              <strong>控制面把危险动作拦下来</strong>
+              <p>审批卡写明执行身份；允许 / 拒绝都留痕，`@` 权不交给任何自动化。</p>
+            </li>
+            <li>
+              <span class="step-num">03</span>
+              <strong>Agent 通过数据面下发指令</strong>
+              <p>主题隔离、独立凭据、幂等与冷却；每台设备只认自己的适配器。</p>
+            </li>
+            <li>
+              <span class="step-num">04</span>
+              <strong>动作与回执落回同一个窗口</strong>
+              <p>设备动没动、成没成，你看到的是同一条记录，不是两座孤岛。</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="use-grid">
+          <article class="use-card reveal">
+            <span class="use-icon" aria-hidden="true">◐</span>
+            <h3>纯数字玩家</h3>
+            <p>只要「手机指挥电脑」→ 只装控制面，一台设备都不用接。</p>
+          </article>
+          <article class="use-card reveal" style="--d:80ms">
+            <span class="use-icon" aria-hidden="true">◉</span>
+            <h3>物理极客</h3>
+            <p>只要「Agent 指挥设备」→ 只装数据面；任何持独立凭据的 MQTT 接入方都能当指令源。</p>
+          </article>
+          <article class="use-card reveal" style="--d:160ms">
+            <span class="use-icon" aria-hidden="true">◎</span>
+            <h3>全栈玩家</h3>
+            <p>两个都要 → 它们之间不互相调用，只共享同一套约定。</p>
+          </article>
+        </div>
+
+        <div class="stats-row reveal">
+          <div><strong>3</strong><span>个仓 · 可拆可合</span></div>
+          <div><strong>4</strong><span>个插件轴：平台 / Agent / 设备 / 模型</span></div>
+          <div><strong>3</strong><span>台已验证端侧设备</span></div>
+          <div><strong>3+1</strong><span>个聊天入口：企微 / 飞书 / Slack · 钉钉 CLI</span></div>
+        </div>
+
+        <div class="demo-strip reveal">
+          <span class="demo-label">先看 36 秒</span>
+          <a href="https://www.bilibili.com/video/BV18Zx86KEDT/" target="_blank" rel="noopener">▶ 一句话驱动三台设备</a>
+          <a href="https://www.bilibili.com/video/BV1nY4w6kEiy" target="_blank" rel="noopener">▶ 手机指挥 Windows 本地</a>
+          <a href="https://www.bilibili.com/video/BV1LBW167Epz" target="_blank" rel="noopener">▶ 一个群里的多个 Agent</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         第二层 · 为什么
+         ══════════════════════════════════════════════════════════ -->
+    <section id="layer-2" class="layer">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <div class="layer-index" aria-hidden="true">02</div>
+          <div>
+            <p class="kicker">LAYER 02 · WHY THIS WAY</p>
+            <h2>多端、多 Agent，<br class="mobile-break">怎么统一管？</h2>
+            <p class="lead">我们要解决的不是「再做一个 AI 产品」，而是多台端侧设备、多个 Agent 的统一管理。答案不是再造一个中心，而是把平台 / 入口、Agent、设备、模型拆成四个可以任意组合的轴 —— 人才是唯一收口。</p>
+          </div>
+        </header>
+
+        <div class="axis-block reveal">
+          <div class="axis-head">
+            <p class="kicker">FOUR AXES · 任意组合</p>
+            <h3>四个轴，任意连线；换一个，另外三个不动。</h3>
+          </div>
+          <div class="axis-grid">
+            <div class="axis-col">
+              <span class="axis-label">平台 / 入口</span>
+              <div class="axis-chips"><span>企微</span><span>飞书</span><span>Slack</span><span>钉钉 CLI</span></div>
+              <p>人在哪，工作台就在哪。</p>
+            </div>
+            <div class="axis-col">
+              <span class="axis-label">Agent</span>
+              <div class="axis-chips"><span>Claude Code</span><span>Codex</span><span>OpenCode</span><span>DSH</span></div>
+              <p>换大脑，不动身体。</p>
+            </div>
+            <div class="axis-col">
+              <span class="axis-label">设备</span>
+              <div class="axis-chips"><span>P4 平板</span><span>小电视</span><span>具身小车</span><span>未来执行器</span></div>
+              <p>多台端侧，一条总线。</p>
+            </div>
+            <div class="axis-col">
+              <span class="axis-label">模型</span>
+              <div class="axis-chips"><span>本地</span><span>云端</span><span>聊天里切换</span></div>
+              <p>换发动机，不动方向盘。</p>
+            </div>
+          </div>
+          <p class="axis-note">统一管理不是「把所有东西塞进一个 App」，而是让每个新东西只加一个目录或一行配置 —— 内核零改动。</p>
+        </div>
+
+        <div class="pain-grid">
+          <article class="pain-card reveal"><span class="pain-num">01</span><h3>多端、多 Agent 各自为政</h3><p>算力变便宜了，调度没有：工作站、树莓派、开发板各自能干，却没有一个地方能同时看见、指挥。</p></article>
+          <article class="pain-card reveal" style="--d:60ms"><span class="pain-num">02</span><h3>AI 被困在数字世界</h3><p>模型能改合同，却端不起一杯水。我们把「大脑」和「躯体」拆开。</p></article>
+          <article class="pain-card reveal" style="--d:120ms"><span class="pain-num">03</span><h3>能力被入口锁死</h3><p>人一离开电脑，Agent 就停在那里。我们把聊天变成手机窗口。</p></article>
+          <article class="pain-card reveal" style="--d:180ms"><span class="pain-num">04</span><h3>多 Agent 的通信陷阱</h3><p>让 Agent 互相说话，往往是共振，不是协同。我们让人做唯一收口仲裁。</p></article>
+          <article class="pain-card reveal" style="--d:240ms"><span class="pain-num">05</span><h3>设备联网，但不会被指挥</h3><p>大量 IoT 只回答「设备现在什么样」，不回答「谁做决定、做错谁拦」。</p></article>
+          <article class="pain-card reveal" style="--d:300ms"><span class="pain-num">06</span><h3>AI 工作流的门槛太高</h3><p>公网 IP、专用服务器、运维能力，把个人开发者卡在第一步。</p></article>
+        </div>
+
+        <div class="choice-block">
+          <div class="block-head reveal">
+            <p class="kicker">SIX TRADE-OFFS</p>
+            <h3>六个关键选型</h3>
+            <p class="block-sub">这些不是「最优解」，是我们在当前约束下的取舍。代价写在每一张卡上，方便你判断它适不适合你。</p>
+          </div>
+
+          <div class="choice-grid">
+            <article class="choice-card reveal">
+              <div class="choice-head"><span class="choice-tag">BUS</span><h3>MQTT 作为设备总线</h3></div>
+              <dl>
+                <div><dt>选它</dt><dd>发布 / 订阅、主题级 ACL、QoS、遗嘱消息；设备异构也能接。</dd></div>
+                <div><dt>为什么</dt><dd>设备不轮询、不把自己变成「联网开关」；断网时还能本地自治。</dd></div>
+                <div class="cost"><dt>代价</dt><dd>broker 是单点；ACL 不是安全银弹，还要独立凭据与端侧降级。</dd></div>
+              </dl>
+            </article>
+
+            <article class="choice-card reveal" style="--d:60ms">
+              <div class="choice-head"><span class="choice-tag">HITL</span><h3>人是唯一收口仲裁</h3></div>
+              <dl>
+                <div><dt>选它</dt><dd><code>@</code> 是结构化提及；有副作用的动作弹审批卡；否决权在人这一侧。<span class="hl">路由可以委派，仲裁不能委派。</span></dd></div>
+                <div><dt>为什么</dt><dd>防打架、防串通、可归责；信息也一起隔离，不只是「不能主动发」。</dd></div>
+                <div class="cost"><dt>代价</dt><dd>人是瓶颈；自动化速度受限于人的确认节奏。</dd></div>
+              </dl>
+            </article>
+
+            <article class="choice-card reveal" style="--d:120ms">
+              <div class="choice-head"><span class="choice-tag">CONTAINER</span><h3>Docker 只装底座</h3></div>
+              <dl>
+                <div><dt>选它</dt><dd>一份干净的底座：只放总线与核心，不放入口、出口、设备。</dd></div>
+                <div><dt>为什么</dt><dd>边界清楚，插件才插得进来；底座可复现，入口和设备各自演化。</dd></div>
+                <div class="cost"><dt>代价</dt><dd>不是「一键完整体」；入口和设备要自己接。</dd></div>
+              </dl>
+            </article>
+
+            <article class="choice-card reveal" style="--d:180ms">
+              <div class="choice-head"><span class="choice-tag">DECOUPLING</span><h3>控制面与数据面解耦</h3></div>
+              <dl>
+                <div><dt>选它</dt><dd>两个仓不互相调用，只共享同一套约定：Agent 概念、收口原则、留痕要求。</dd></div>
+                <div><dt>为什么</dt><dd>换聊天工具不影响设备层；换设备总线不影响控制面。</dd></div>
+                <div class="cost"><dt>代价</dt><dd>两套代码、两套维护；文档必须持续对齐，否则口径会漂。</dd></div>
+              </dl>
+            </article>
+
+            <article class="choice-card reveal" style="--d:240ms">
+              <div class="choice-head"><span class="choice-tag">OFFICIAL FIRST</span><h3>官方优先，不逆向协议</h3></div>
+              <dl>
+                <div><dt>选它</dt><dd>用官方 IM + 官方 CLI（<code>dws</code> / <code>lark-cli</code>）；凭据不搬家，审计链可追溯。</dd></div>
+                <div><dt>为什么</dt><dd>平台升级时不需要跟着逆向；通道的可持续性由官方承诺兜底。</dd></div>
+                <div class="cost"><dt>代价</dt><dd>能力边界由官方开放程度决定；不是每个平台都有 CLI。</dd></div>
+              </dl>
+            </article>
+
+            <article class="choice-card reveal" style="--d:300ms">
+              <div class="choice-head"><span class="choice-tag">STAR TOPOLOGY</span><h3>Agent 之间不直接通信</h3></div>
+              <dl>
+                <div><dt>选它</dt><dd>Agent 不直接互发指令；跨 Agent 的协同要经过一个明确的收口。</dd></div>
+                <div><dt>为什么</dt><dd>这是协议层面的隔离，不是礼貌约定；想绕过就得换一套架构。</dd></div>
+                <div class="cost"><dt>代价</dt><dd>跨 Agent 的信息必须经收口；「写计划 → 分发」仍是手工。</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+
+        <div class="compare-block">
+          <div class="block-head reveal">
+            <p class="kicker">LANDSCAPE · 2026-12</p>
+            <h3>横向对比：四条路线，四种边界</h3>
+            <p class="block-sub">不比较「谁更强」，只比较「它是什么、它解决哪一段」。</p>
+          </div>
+
+          <p class="table-hint">← 横向滑动查看完整对比 →</p>
+          <div class="table-wrap reveal">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">维度</th>
+                  <th scope="col" class="ours">Agent-Ops 三件套</th>
+                  <th scope="col">SnowLuma / NapCat</th>
+                  <th scope="col">Hermes Agent</th>
+                  <th scope="col">官方 IM<span>企微 / 飞书 / 钉钉</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">它是什么</th>
+                  <td class="ours"><span class="cell-tick" aria-hidden="true">✓</span>分布式 Agent 编排规范 + 两块可拆装底座</td>
+                  <td>QQ 协议端（OneBot v11）</td>
+                  <td>通用 Agent：自带大脑、工具、多平台网关</td>
+                  <td>办公协作平台</td>
+                </tr>
+                <tr>
+                  <th scope="row">中心目标</th>
+                  <td class="ours"><span class="center-check"><span class="tick">✓</span>以人为中心（HITL）</span></td>
+                  <td>以 QQ 协议端为中心</td>
+                  <td>以 Hermes 为中心</td>
+                  <td>以平台为中心</td>
+                </tr>
+                <tr>
+                  <th scope="row">接入合规性</th>
+                  <td class="ours"><span class="cell-tick" aria-hidden="true">✓</span>官方 IM + 官方 CLI；不逆向平台协议</td>
+                  <td>非官方协议；依赖平台客户端逆向</td>
+                  <td>官方 API + 生态桥；QQ 侧仍依赖 OneBot 逆向桥</td>
+                  <td>官方 API / 官方 CLI</td>
+                </tr>
+                <tr>
+                  <th scope="row">生态互通</th>
+                  <td class="ours"><span class="cell-tick" aria-hidden="true">✓</span>入口可换、执行面可接、设备可插；跨平台同一 Agent</td>
+                  <td>QQ 生态内；OneBot v11 下游框架</td>
+                  <td>多平台（Telegram / Discord / Slack / WhatsApp 等）；一个 Agent 多窗口</td>
+                  <td>各自生态内；三家互不相通</td>
+                </tr>
+                <tr>
+                  <th scope="row">物理交互</th>
+                  <td class="ours"><span class="cell-tick" aria-hidden="true">✓</span>MQTT 设备总线 + 端侧自治 + 动作回执</td>
+                  <td>无（消息通道）</td>
+                  <td>终端 / 容器 / 云沙箱；不是设备总线</td>
+                  <td>无（办公协作）</td>
+                </tr>
+                <tr>
+                  <th scope="row">多 Agent 编排</th>
+                  <td class="ours"><span class="cell-tick" aria-hidden="true">✓</span>人是唯一收口仲裁；多 Agent 协作 + 审批 + 留痕</td>
+                  <td>需上层框架自行拼</td>
+                  <td>子 Agent / 委派</td>
+                  <td>通常单机器人 / 单 Agent</td>
+                </tr>
+                <tr>
+                  <th scope="row">适用场景</th>
+                  <td class="ours"><span class="cell-tick" aria-hidden="true">✓</span>一人公司 / 超级个体 / 具身智能中枢</td>
+                  <td>QQ 群机器人 / 社区运营</td>
+                  <td>个人助理 / 多平台消息 / 自动化</td>
+                  <td>企业内部办公协作</td>
+                </tr>
+                <tr>
+                  <th scope="row">可持续性</th>
+                  <td class="ours"><span class="cell-tick" aria-hidden="true">✓</span>官方优先；换平台不动内核，换总线不动控制面</td>
+                  <td>2026-11 开发组称收到平台律师函后停止公开维护</td>
+                  <td>跟随平台与模型生态</td>
+                  <td>跟随平台</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-legend"><span class="center-check"><span class="tick">✓</span></span> 本列为我们已经确立的做法与约定；核心是以人为中心：路由可以委派，仲裁不能委派。</p>
+
+          <div class="disclaimer reveal">
+            <p><strong>口径说明</strong> 表中信息来自各项目公开资料，截至 2026-12；各项目更新可能快于本页，具体以各自官方信息为准。本页与上述项目均无合作关系；与官方无合作的项目使用的是其各自的官方 API / 协议接口。本页不构成对任何项目的法律或合规评价。</p>
+            <p><strong>事实备注</strong> 据公开报道，SnowLuma / NapCat 开发组于 2026-11-09 称收到平台律师函，SnowLuma 仓库转为私有、NapCat 仓库 README 清空。Hermes Agent 本身不做 QQ 协议逆向，QQ 接入由其生态中的 OneBot 适配器完成。</p>
+          </div>
+        </div>
+
+        <div class="not-block reveal">
+          <p class="kicker">WHAT WE ARE NOT</p>
+          <h3>我们不是什么</h3>
+          <div class="not-tags">
+            <span>不是 IM</span><span>不是模型</span><span>不是设备</span><span>不是逆向协议</span><span>不是一键产品</span>
+          </div>
+          <p class="not-copy">我们做的是<b>插座</b>：入口随便换，执行面随便接，中间那层闸门与留痕由我们兜住。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         第三层 · 去向
+         ══════════════════════════════════════════════════════════ -->
+    <section id="layer-3" class="layer">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <div class="layer-index" aria-hidden="true">03</div>
+          <div>
+            <p class="kicker">LAYER 03 · DIRECTION</p>
+            <h2>代码只是冰山一角</h2>
+            <p class="lead">我们分享的不是三个仓库，而是一套可以照着长出来的工作流，和一条人机协同的底线。</p>
+          </div>
+        </header>
+
+        <div class="iceberg-block reveal">
+          <div class="iceberg-copy">
+            <p class="kicker">MORE THAN CODE</p>
+            <h3>代码在水上，约定在水下。</h3>
+            <p>三个仓库能跑起来，靠的不只是代码，还有一套写下来的判据：什么该做、什么不该做、什么时候收手。</p>
+            <p class="muted">这些判据不绑定技术栈 —— 换一种语言、换一批 Agent、换一类设备，它们仍然应该成立。</p>
+          </div>
+          <svg class="iceberg" viewBox="0 0 900 420" role="img" aria-labelledby="ice-title ice-desc">
+            <title id="ice-title">代码只是冰山一角</title>
+            <desc id="ice-desc">水面之上是三个仓库的代码；水面之下是约定、踩过的坑、人机协同底线与演进方向。</desc>
+            <defs>
+              <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#071018"/>
+                <stop offset="100%" stop-color="#0A1E33"/>
+              </linearGradient>
+              <linearGradient id="ice-top" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#BAE6FD"/>
+                <stop offset="100%" stop-color="#7DD3FC"/>
+              </linearGradient>
+              <linearGradient id="ice-bottom" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38BDF8" stop-opacity=".45"/>
+                <stop offset="100%" stop-color="#0EA5E9" stop-opacity=".08"/>
+              </linearGradient>
+            </defs>
+            <rect width="900" height="420" rx="16" fill="url(#water)"/>
+            <line x1="40" y1="170" x2="860" y2="170" class="waterline"/>
+            <text x="60" y="160" class="svg-kicker">WATERLINE · 水面</text>
+            <polygon points="450,70 370,170 530,170" fill="url(#ice-top)" opacity=".9"/>
+            <polygon points="370,170 530,170 700,360 260,360" fill="url(#ice-bottom)" stroke="rgba(56,189,248,.4)" stroke-width="1"/>
+            <text x="450" y="140" class="ice-label" text-anchor="middle">三个仓库的代码</text>
+            <text x="450" y="232" class="ice-label" text-anchor="middle">约定与判据</text>
+            <text x="450" y="274" class="ice-label" text-anchor="middle">踩过的坑</text>
+            <text x="450" y="316" class="ice-label" text-anchor="middle">人机协同底线</text>
+            <text x="450" y="356" class="ice-label" text-anchor="middle">演进方向</text>
+            <line x1="530" y1="220" x2="700" y2="220" class="ice-line"/>
+            <text x="712" y="224" class="svg-note">同一套约定</text>
+            <line x1="530" y1="320" x2="700" y2="320" class="ice-line"/>
+            <text x="712" y="324" class="svg-note">HITL → HOTL → 极限</text>
+          </svg>
+          <div class="iceberg-mobile" aria-hidden="true">
+            <div class="im-row"><span>ABOVE WATER · 水面之上</span><strong>三个仓库的代码</strong></div>
+            <div class="im-row"><span>BELOW WATER · 水面之下</span><strong>约定与判据 · 踩过的坑 · 人机协同底线 · 演进方向</strong></div>
+          </div>
+        </div>
+
+        <div class="share-grid">
+          <article class="share-card reveal">
+            <span class="share-index">A</span>
+            <h3>一套 AI-Native 工作流</h3>
+            <p>文档即部署：把约定交给 Agent，它会在你的技术栈上把缺的那几处补齐。</p>
+            <p class="muted">四个插件轴：平台 / Agent / 设备 / 模型。</p>
+          </article>
+          <article class="share-card reveal" style="--d:80ms">
+            <span class="share-index">B</span>
+            <h3>一套人机协同底线</h3>
+            <p>人负责意图、决策与底线；Agent 负责算力、检索与执行。</p>
+            <p class="muted">路由可以委派，仲裁不能委派；有副作用的动作要能拦、能留痕、能归责。</p>
+          </article>
+          <article class="share-card reveal" style="--d:160ms">
+            <span class="share-index">C</span>
+            <h3>一条演进路径</h3>
+            <p>HITL → HOTL → 无限趋近自动化；不是替换人，而是把人从操作者变成定底线的人。</p>
+            <p class="muted">方向，不是路线图承诺。</p>
+          </article>
+        </div>
+
+        <div class="hitl-block reveal">
+          <div class="hitl-copy">
+            <p class="kicker">EVOLUTION · 数学极限</p>
+            <h3>自动化程度 → 1，人的否决权 ≥ 1</h3>
+            <p>我们不用「全自动」做承诺。我们用一个极限来定方向：自动化程度无限趋近于 1，但人的底线与否决权始终保留。</p>
+            <div class="hitl-steps">
+              <div><span>HITL</span><strong>人在回路</strong><p>关键动作逐项确认；人盯着每一步。</p></div>
+              <div><span>HOTL</span><strong>人在回环</strong><p>人设定边界、监控、可急停；Agent 在边界内自主执行 —— 路由可以委派，仲裁仍在人。</p></div>
+              <div><span>LIMIT</span><strong>无限趋近自动化</strong><p>自动化程度 → 1；人的否决权保留。</p></div>
+            </div>
+            <p class="hitl-note">当前实现以 HITL 为主；HOTL 是下一步的契约方向，不是已交付的功能。</p>
+          </div>
+
+          <svg class="hitl-chart" viewBox="0 0 900 380" role="img" aria-labelledby="hitl-title hitl-desc">
+            <title id="hitl-title">HITL 到 HOTL 的演进曲线</title>
+            <desc id="hitl-desc">自动化程度随时间上升，无限趋近于 1；人的否决权始终保留。</desc>
+            <defs>
+              <linearGradient id="hitl-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38BDF8" stop-opacity=".22"/>
+                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <g class="chart-grid">
+              <line x1="80" y1="300" x2="840" y2="300"/>
+              <line x1="80" y1="230" x2="840" y2="230"/>
+              <line x1="80" y1="160" x2="840" y2="160"/>
+              <line x1="80" y1="90" x2="840" y2="90"/>
+              <line x1="80" y1="300" x2="80" y2="90"/>
+              <line x1="270" y1="90" x2="270" y2="300"/>
+              <line x1="460" y1="90" x2="460" y2="300"/>
+              <line x1="650" y1="90" x2="650" y2="300"/>
+            </g>
+
+            <line x1="80" y1="90" x2="840" y2="90" class="asymptote"/>
+            <text x="840" y="80" class="svg-note" text-anchor="end">1.0 · 完全自动化</text>
+            <text x="840" y="112" class="svg-note-amber" text-anchor="end">人的否决权 ≥ 1</text>
+
+            <path d="M100 280 C 240 278, 330 210, 430 175 S 680 100, 840 92 L840 300 L100 300 Z" fill="url(#hitl-fill)"/>
+            <path d="M100 280 C 240 278, 330 210, 430 175 S 680 100, 840 92" class="hitl-curve"/>
+
+            <circle cx="140" cy="266" r="5" class="point"/>
+            <circle cx="430" cy="175" r="5" class="point"/>
+            <circle cx="820" cy="93" r="6" class="point amber"/>
+
+            <line x1="140" y1="266" x2="140" y2="300" class="chart-tick"/>
+            <line x1="430" y1="175" x2="430" y2="300" class="chart-tick"/>
+            <line x1="820" y1="93" x2="820" y2="300" class="chart-tick"/>
+
+            <text x="140" y="322" class="svg-mini" text-anchor="middle">HITL</text>
+            <text x="430" y="322" class="svg-mini" text-anchor="middle">HOTL</text>
+            <text x="820" y="322" class="svg-mini" text-anchor="middle">极限</text>
+            <text x="140" y="342" class="svg-mini muted" text-anchor="middle">逐项确认</text>
+            <text x="430" y="342" class="svg-mini muted" text-anchor="middle">边界内自主</text>
+            <text x="820" y="342" class="svg-mini muted" text-anchor="middle">否决权保留</text>
+
+            <text x="60" y="90" class="svg-note" text-anchor="end">1</text>
+            <text x="60" y="300" class="svg-note" text-anchor="end">0</text>
+            <text x="60" y="200" class="svg-note" text-anchor="end">自动化</text>
+            <text x="840" y="360" class="svg-note" text-anchor="end">时间 / 演进</text>
+          </svg>
+        </div>
+
+        <div class="deploy-block reveal">
+          <div class="deploy-copy">
+            <p class="kicker">DOCS AS DEPLOYMENT</p>
+            <h3>文档即部署：它已经发生过</h3>
+            <p>没有安装包，也没有一键脚本。三个 Agent 互不知情，各自只拿同一份文档从零接入，却把同一套「6 个运行器适配点」填成了各自的答案。</p>
+            <p class="muted">判据：把文档交给一个没读过我们代码的 Agent，它能不能在自己的技术栈上跑通那五条约定？</p>
+          </div>
+          <a class="card-link deploy-link" href="https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge/blob/main/docs/field-reports/README.md" target="_blank" rel="noopener">外部接入记录 ↗</a>
+        </div>
+
+        <div class="contributors-block reveal">
+          <div class="block-head">
+            <p class="kicker">FIRST FIELD NOTES · 首批作业</p>
+            <h3>三位真实用户，首批外部贡献者。</h3>
+            <p class="block-sub">不是我们的验收，是别人用出来的结果。以下为用户在视频评论区公开发布的原文摘录；转载已获本人同意。</p>
+          </div>
+          <div class="contributor-grid">
+            <article class="contributor-card">
+              <div class="contributor-top"><span class="contributor-num">01</span><span class="contributor-date">2026-11-13</span></div>
+              <h4>Conquer-月</h4>
+              <blockquote>“来交作业了”</blockquote>
+              <p>接好之后，机器人在聊天里能发 AI 生成的贴图。</p>
+              <a class="card-link" href="https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge/blob/main/docs/feedback/assets/2026-11-13-sticker/01-comment.jpg" target="_blank" rel="noopener">看原图 ↗</a>
+            </article>
+            <article class="contributor-card">
+              <div class="contributor-top"><span class="contributor-num">02</span><span class="contributor-date">2026-11-15</span></div>
+              <h4>雛清子</h4>
+              <blockquote>“交作业，mac 大成功……”</blockquote>
+              <p>照着同一份文档，在自己的 macOS 上把它搭起来，跑通后日常在用。</p>
+              <a class="card-link" href="https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge/blob/main/docs/feedback/assets/2026-11-15-macos/01-comment.jpg" target="_blank" rel="noopener">看原图 ↗</a>
+            </article>
+            <article class="contributor-card">
+              <div class="contributor-top"><span class="contributor-num">03</span><span class="contributor-date">2026-11-17</span></div>
+              <h4>鲸鲸不白吃饭</h4>
+              <blockquote>“我跟我的鱼磕磕绊绊花了快 2 小时部署好了……”</blockquote>
+              <p>桥跑起来了，卡在「主动推送」—— 缺的那一步是官方能力；教程因此补了一节。</p>
+              <a class="card-link" href="https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge/blob/main/docs/feedback/assets/2026-11-17-active-push/01-comment.jpg" target="_blank" rel="noopener">看原图 ↗</a>
+            </article>
+          </div>
+          <p class="contributor-note">反馈直接改进了教程与验收清单 —— 贡献不只是代码。完整记录：<a class="card-link" href="https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge/blob/main/docs/feedback/README.md" target="_blank" rel="noopener">真实用户反馈 ↗</a></p>
+        </div>
+
+        <div class="opensource-block reveal">
+          <div class="block-head">
+            <p class="kicker">WHY OPEN SOURCE</p>
+            <h3>为什么全量开源</h3>
+          </div>
+          <div class="opensource-grid">
+            <div><strong>不设代码护城河</strong><p>不是慷慨，是判断：连接整个数字与物理世界，一个人做不完。</p></div>
+            <div><strong>价值在用的深度</strong><p>真正的价值不在某一段实现，而在这套约定被多少人用、被用得有多深。</p></div>
+            <div><strong>给 AI 学习</strong><p>开源不仅是给人看，更是给 AI 学习。让 AI 成为你的分身，让万物成为 AI 的躯体。</p></div>
+          </div>
+          <p class="license-line">总蓝图 CC BY 4.0 · 控制面 / 数据面 Apache-2.0</p>
+        </div>
+
+        <blockquote class="closing-quote reveal">
+          献给所有敢于在 AI 时代重构自身工作流的探索者。
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="回到顶部">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="7" cy="24" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="25" cy="24" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 11 L8.5 20 M16 11 L23.5 20" stroke="currentColor" stroke-width="1.1" fill="none"/>
+            <circle cx="16" cy="7" r="1.4" fill="currentColor"/>
+          </svg>
+          <span class="brand-text">AGENT-OPS<small>总蓝图 · BLUEPRINT</small></span>
+        </a>
+        <p>分布式 Agent 编排规范：跨越数字与物理边界。</p>
+        <p class="footer-small">文档即部署 · 一切皆插件 · 生态中的生态</p>
+      </div>
+
+      <div class="footer-links">
+        <h3>三件套</h3>
+        <a href="https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture" target="_blank" rel="noopener">总蓝图 · Architecture</a>
+        <a href="https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge" target="_blank" rel="noopener">控制面 · WeCom-Bridge</a>
+        <a href="https://github.com/Ly-Systems-Lab/Agent-Ops-Edge-Hub" target="_blank" rel="noopener">数据面 · Edge-Hub</a>
+        <a href="https://github.com/Ly-Systems-Lab/Agent-Ops-P4-Terminal" target="_blank" rel="noopener">端侧示例 · P4-Terminal</a>
+      </div>
+
+      <div class="footer-links">
+        <h3>深入</h3>
+        <a href="https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture/blob/main/docs/why.md" target="_blank" rel="noopener">为什么做这个生态</a>
+        <a href="https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture/blob/main/docs/manifesto.md" target="_blank" rel="noopener">协同宣言</a>
+        <a href="https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture/blob/main/docs/architecture.md" target="_blank" rel="noopener">全景架构</a>
+        <a href="https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture/blob/main/docs/conventions.md" target="_blank" rel="noopener">五条协同约定</a>
+        <a href="https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture/blob/main/README.en.md" target="_blank" rel="noopener">English summary</a>
+        <a href="https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge/blob/main/docs/feedback/README.md" target="_blank" rel="noopener">真实用户反馈</a>
+      </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <span>© <span data-year>2026</span> Ly-Systems-Lab</span>
+      <span>总蓝图 CC BY 4.0 · 代码 Apache-2.0</span>
+      <span>Built with plain HTML / CSS / JS</span>
+    </div>
+  </footer>
+
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>

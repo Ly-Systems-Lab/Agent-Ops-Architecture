@@ -4,7 +4,7 @@
 
 🔗 **三件套** · [🔭 总蓝图（本仓）](https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture) · [🧠 控制面 · WeCom-Bridge](https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge) · [🔌 数据面 · Edge-Hub](https://github.com/Ly-Systems-Lab/Agent-Ops-Edge-Hub)
 
-> 这是 **Agent Ops 三件套**里的「总蓝图」—— **只有文档，没有代码**。
+> 这是 **Agent Ops 三件套**里的「总蓝图」—— **只有文档与一个静态展台，没有代码**。
 >
 > 它回答两个正在合并的问题：**当 AI 开始需要一具身体，这具身体该怎么接？**
 > **当一个人手上有一支 Agent 团队和一堆设备，谁说了算、怎么留痕？**
@@ -28,6 +28,8 @@
 | **控制面** · 一个群里的多个 Agent（Claude Code / Codex / OpenCode / DSH …），外加一个纯模型答疑位（DeepSeek），跨企微与飞书 | [▶ 观看](https://www.bilibili.com/video/BV1LBW167Epz) |
 | **控制面** · 三平台互相热切换（企微 / 飞书 / Slack）：换个门进来，还是同一个 Agent | [▶ 观看](https://www.bilibili.com/video/BV1U7WB6mEVD) |
 
+🔭 **在线总展台** · [1 分钟看懂 → 为什么这么做 → 我们要留下什么，一页看完 →](https://ly-systems-lab.github.io/Agent-Ops-Architecture/)
+
 🖼️ **实拍图集** · [多设备控制回显 / Windows 本地工作 / 端侧预警推送 →](docs/showcase/README.md)
 
 💬 **真实用户反馈区** · [照着公开的这套搭起来的人，自己交上来的作业 →](https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge/blob/main/docs/feedback/README.md)
@@ -44,7 +46,7 @@
 | [`Agent-Ops-Edge-Hub`](https://github.com/Ly-Systems-Lab/Agent-Ops-Edge-Hub) | **数据面** · Agent ⇄ 物理世界 | 基于 MQTT 的边缘通信底座：把 Agent 的意图转成设备的真实动作 | 已公开 |
 
 **控制面与数据面彻底解耦** —— 两个仓之间不互相调用，只共享同一套约定
-（同一个 Agent 概念、同一个路由原则、同一条留痕要求）。
+（同一个 Agent 概念、同一条收口原则、同一条留痕要求）。
 
 ```mermaid
 flowchart LR
@@ -158,7 +160,7 @@ flowchart LR
 ## 六十秒版本
 
 1. 💬 **入口是聊天。** 你在哪，工作台就在哪 —— 不需要公网 IP，不需要一台专用服务器。
-2. 🎯 **人是唯一的调度者。** Agent 之间不直接通信，`@` 只由人发出 —— 防打架、防串通、可归责。
+2. 🎯 **人是唯一的收口仲裁。** Agent 之间不直接通信，`@` 只由人发出 —— 防打架、防串通、可归责。路由可以委派，仲裁不能委派。
 3. 🧠 **一个 Agent = 工作区 + 记忆 + 大脑。** 换个窗口进来，还是同一个 Agent。
 4. 🧩 **大脑与躯体解耦。** 中间隔一层适配器：报文有上限、指令幂等、动作冷却、回执超时。
 5. 🛡️ **优雅降级是底线。** 主服务器挂了，设备不变砖 —— 从"全局智能"降到"局部自治"。
