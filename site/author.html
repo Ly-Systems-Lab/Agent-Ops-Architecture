@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ly · Architect &amp; Developer — Agent-Ops</title>
+  <meta name="description" content="Ly——Agent-Ops 三件套的作者。把模糊的业务诉求，落成一套可运行、可复现、失败能兜住的 Agent 系统。">
+  <meta name="theme-color" content="#071018">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Ly · Architect &amp; Developer — Agent-Ops">
+  <meta property="og:description" content="Agent-Ops 三件套作者：三块底座、一套可归因的 RAG、多台端侧设备。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    /* ── 作者页 ─────────────────────────────────────────────── */
+    .author-hero { padding: 150px 0 64px; }
+    .author-name {
+      margin: 0;
+      font-size: clamp(4.2rem, 12vw, 9rem);
+      line-height: .92;
+      letter-spacing: -.055em;
+      color: transparent;
+      background: linear-gradient(180deg, #F8FBFF 0%, #7DD3FC 62%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .author-role {
+      margin: 20px 0 0;
+      font-family: var(--font-mono);
+      font-size: .78rem;
+      letter-spacing: .16em;
+      color: var(--cyan);
+    }
+    .author-lead { max-width: 780px; margin-top: 22px; font-size: 1.04rem; }
+    .author-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-top: 30px;
+      font-family: var(--font-mono);
+      font-size: .68rem;
+      letter-spacing: .07em;
+      color: var(--muted);
+    }
+    .author-meta i {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
+    }
+
+    .author-section { padding: 88px 0 0; }
+    .author-section .section-head { margin-bottom: 38px; }
+
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      padding: 26px 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      transition: border-color .25s, transform .25s, background .25s;
+    }
+    .work-card:hover {
+      border-color: var(--line-2);
+      transform: translateY(-3px);
+      background: rgba(12, 32, 53, .72);
+    }
+    .work-tag {
+      font-family: var(--font-mono);
+      font-size: .6rem;
+      letter-spacing: .16em;
+      color: var(--cyan);
+    }
+    .work-card h3 { margin: 10px 0 8px; font-size: 1.18rem; color: var(--white); }
+    .work-card h3 small {
+      display: inline-block;
+      margin-left: 8px;
+      font-family: var(--font-mono);
+      font-size: .58rem;
+      font-weight: 400;
+      letter-spacing: .1em;
+      color: var(--cyan);
+      vertical-align: middle;
+    }
+    .work-card h3 small::before { content: "·"; margin-right: 6px; color: var(--dim); }
+    .work-card > p { margin: 0 0 14px; color: var(--muted); font-size: .86rem; line-height: 1.7; }
+    .work-card ul { margin: 0 0 18px; padding: 0; list-style: none; }
+    .work-card li {
+      position: relative;
+      margin: 5px 0;
+      padding-left: 14px;
+      color: var(--text);
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+    .work-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .68em;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--cyan);
+      opacity: .7;
+    }
+    .work-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(56, 189, 248, .1);
+    }
+
+    .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .proof-item {
+      padding: 22px 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(10, 25, 41, .55);
+    }
+    .proof-item strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.9rem;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      color: var(--cyan-soft);
+    }
+    .proof-item span { display: block; margin-top: 8px; color: var(--muted); font-size: .8rem; line-height: 1.6; }
+    .proof-note {
+      margin: 18px 0 0;
+      color: var(--dim);
+      font-family: var(--font-mono);
+      font-size: .66rem;
+      letter-spacing: .04em;
+    }
+
+    .principle-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .principle {
+      padding: 22px 24px;
+      border-left: 2px solid rgba(56, 189, 248, .35);
+      background: rgba(10, 25, 41, .35);
+    }
+    .principle h3 { margin: 0 0 6px; font-size: 1rem; color: var(--white); }
+    .principle p { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.7; }
+    .principle-wide { grid-column: 1 / -1; }
+
+    .link-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .link-col h3 {
+      margin: 0 0 12px;
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: .64rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .link-col a { display: block; margin-bottom: 8px; color: var(--muted); font-size: .84rem; transition: color .2s; }
+    .link-col a:hover { color: var(--cyan-soft); }
+
+    .author-close {
+      margin: 64px 0 0;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--dim);
+      font-size: .78rem;
+    }
+    .footer-bottom a { transition: color .2s; }
+    .footer-bottom a:hover { color: var(--cyan-soft); }
+
+    @media (max-width: 900px) {
+      .work-grid, .proof-grid, .link-grid { grid-template-columns: 1fr; }
+      .principle-grid { grid-template-columns: 1fr; }
+      .author-hero { padding-top: 112px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="topnav">
+    <div class="wrap topnav-inner">
+      <a class="brand" href="index.html" aria-label="Agent-Ops 总蓝图">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="7" cy="24" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="25" cy="24" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 11 L8.5 20 M16 11 L23.5 20" stroke="currentColor" stroke-width="1.1" fill="none"/>
+          <circle cx="16" cy="7" r="1.4" fill="currentColor"/>
+        </svg>
+        <span class="brand-text">AGENT-OPS<small>作者页 · AUTHOR</small></span>
+      </a>
+
+      <nav class="nav" aria-label="作者页导航">
+        <a href="#work" data-nav="work">01 做过什么</a>
+        <a href="#proof" data-nav="proof">02 工程证据</a>
+        <a href="#method" data-nav="method">03 怎么工作</a>
+        <a href="#links" data-nav="links">04 入口</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-github" href="index.html">← 总蓝图</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ══════════════════════════════════════════════════════
+         首屏 · 作者
+         ══════════════════════════════════════════════════════ -->
+    <section id="top" class="author-hero">
+      <div class="wrap">
+        <p class="kicker reveal">ARCHITECT &amp; DEVELOPER · 作者</p>
+        <h1 class="author-name reveal" style="--d:60ms">Ly</h1>
+        <p class="author-role reveal" style="--d:120ms">FDE / AI 应用工程师</p>
+        <p class="lead author-lead reveal" style="--d:180ms">
+          把模糊的业务诉求，拆成可执行场景与验收标准；先用最小可用原型让真实使用者用起来，
+          再把权限、回执、异常与留痕补齐，最后沉淀成别人能照着复现的东西。
+        </p>
+        <div class="author-meta reveal" style="--d:240ms">
+          <span>Agent-Ops 三件套</span><i></i>
+          <span>RAGBox 知识引擎</span><i></i>
+          <span>多个物理节点</span><i></i>
+          <span>全量开源</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         01 · 做过什么
+         ══════════════════════════════════════════════════════ -->
+    <section id="work" class="author-section">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <div class="layer-index" aria-hidden="true">01</div>
+          <div>
+            <p class="kicker">WHAT I BUILD</p>
+            <h2>一个底座，一套知识引擎，多个物理节点。</h2>
+            <p class="lead">不是三个互不相干的 demo，而是同一套约定从数字世界长到物理世界：控制面管人 ⇄ Agent，数据面管 Agent ⇄ 设备，RAG 管知识怎么被找到、怎么被归因。</p>
+          </div>
+        </header>
+
+        <div class="work-grid">
+          <article class="work-card reveal">
+            <span class="work-tag">BLUEPRINT · CONTROL · DATA</span>
+            <h3>Agent-Ops 三件套<small>核心基座</small></h3>
+            <p>总蓝图定方向与边界，控制面管调度与审批，数据面管动作与回执。控制面与数据面彻底解耦，只共享同一套约定。</p>
+            <ul>
+              <li>同一份内核接入企微 / 飞书 / Slack</li>
+              <li>审批卡、幂等、回执、全链路留痕</li>
+              <li>新增设备只加一个目录，核心零改动</li>
+            </ul>
+            <div class="work-links">
+              <a class="card-link" href="https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture" target="_blank" rel="noopener">总蓝图 ↗</a>
+              <a class="card-link" href="https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge" target="_blank" rel="noopener">控制面 ↗</a>
+              <a class="card-link" href="https://github.com/Ly-Systems-Lab/Agent-Ops-Edge-Hub" target="_blank" rel="noopener">数据面 ↗</a>
+            </div>
+          </article>
+
+          <article class="work-card reveal" style="--d:80ms">
+            <span class="work-tag">RAG · OBSERVABILITY</span>
+            <h3>RAGBox / HITL RAG<small>知识中枢</small></h3>
+            <p>答错能归因的 RAG：检索没搜到，还是搜到了没挑对，分得开。大模型只做过滤器，正文逐字来自语料。</p>
+            <ul>
+              <li>trace 是第一交付物，不是事后补的日志</li>
+              <li>49 题预注册评测 + 8 类失效归因</li>
+              <li>12,814 行 Python，仅 numpy + requests</li>
+            </ul>
+            <div class="work-links">
+              <a class="card-link" href="https://github.com/Ly-Systems-Lab/HITL-RAG-Framework" target="_blank" rel="noopener">HITL-RAG-Framework ↗</a>
+            </div>
+          </article>
+
+          <article class="work-card reveal" style="--d:160ms">
+            <span class="work-tag">DEVICES · END SIDE</span>
+            <h3>端侧设备<small>物理触角</small></h3>
+            <p>不是 demo，是架构的最小闭环实证：同一套约定接进来，设备就能被 Agent 指挥。</p>
+            <ul>
+              <li>ESP32-P4 10.1" 触控平板</li>
+              <li>ESP32-C3 小电视、具身智能小车</li>
+              <li>后续新设备同理接入，不改核心</li>
+            </ul>
+            <div class="work-links">
+              <a class="card-link" href="https://github.com/Ly-Systems-Lab/Agent-Ops-P4-Terminal" target="_blank" rel="noopener">P4-Terminal ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         02 · 工程证据
+         ══════════════════════════════════════════════════════ -->
+    <section id="proof" class="author-section">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <div class="layer-index" aria-hidden="true">02</div>
+          <div>
+            <p class="kicker">PROOF, NOT ADJECTIVES</p>
+            <h2>工程化的证据。</h2>
+            <p class="lead">这些不是形容词，是跑出来的数；每一项都有原始日志与复跑配方，静态指标与运行时指标分开记。</p>
+          </div>
+        </header>
+
+        <div class="proof-grid">
+          <div class="proof-item reveal">
+            <strong>24 h</strong>
+            <span>控制面连续运行，进程零重启</span>
+          </div>
+          <div class="proof-item reveal" style="--d:60ms">
+            <strong>10 / 10</strong>
+            <span>端侧整机复位，10 次全部正常启动</span>
+          </div>
+          <div class="proof-item reveal" style="--d:120ms">
+            <strong>30 min</strong>
+            <span>端侧断网，指令零积压</span>
+          </div>
+          <div class="proof-item reveal" style="--d:180ms">
+            <strong>8 h</strong>
+            <span>端侧长跑，内存零漂移</span>
+          </div>
+          <div class="proof-item reveal" style="--d:240ms">
+            <strong>12 / 12</strong>
+            <span>端侧熔断，全部自恢复</span>
+          </div>
+          <div class="proof-item reveal" style="--d:300ms">
+            <strong>12 h</strong>
+            <span>C3 长跑，无泄漏</span>
+          </div>
+        </div>
+        <p class="proof-note reveal">// 24 h 内 4~5 段网络中断全部自愈；断网 30 min 后指令不补发、不重复执行。</p>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         03 · 怎么工作
+         ══════════════════════════════════════════════════════ -->
+    <section id="method" class="author-section">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <div class="layer-index" aria-hidden="true">03</div>
+          <div>
+            <p class="kicker">HOW I WORK</p>
+            <h2>先把判据写死，再看数据。</h2>
+            <p class="lead">架构方向可以假设，落地必须实测；不接受「听起来顺」的机制解释。</p>
+          </div>
+        </header>
+
+        <div class="principle-grid">
+          <article class="principle reveal">
+            <h3>判据先行</h3>
+            <p>先把「什么算赢」写死，再看数据；看到失败后才想出来的规则，只记为「待验证假设」。</p>
+          </article>
+          <article class="principle reveal" style="--d:60ms">
+            <h3>测量—证伪—修复—复测</h3>
+            <p>多指标同时异常，先回已知良好锚点；一次只改一个变量，用对照实验把方向钉住。</p>
+          </article>
+          <article class="principle reveal" style="--d:120ms">
+            <h3>按 ROI 取舍</h3>
+            <p>「一切皆插件」：官方有的先用官方，不在同质化差异上重复投入；加分项压到 90% 就收手，把资源留给战略空白。</p>
+          </article>
+          <article class="principle reveal" style="--d:180ms">
+            <h3>可复现，而不是可吹</h3>
+            <p>把一次性方案写成模板、契约、教程与操作规程；别人能照着搭起来，才算交付完成。</p>
+          </article>
+          <article class="principle principle-wide reveal" style="--d:240ms">
+            <h3>用 AI 交付 AI</h3>
+            <p>Claude Code 是日常主力，Codex / DSH / OpenCode 分别做独立复核与外部接入；把 Coding Agent 的 9 类失败模式写成「信号→动作」，跨项目复用。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         04 · 入口
+         ══════════════════════════════════════════════════════ -->
+    <section id="links" class="author-section">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <div class="layer-index" aria-hidden="true">04</div>
+          <div>
+            <p class="kicker">WHERE TO VERIFY</p>
+            <h2>可以直接核验的入口。</h2>
+            <p class="lead">从简历过来也好，从总蓝图过来也好——下面这些都能自己跑一遍。</p>
+          </div>
+        </header>
+
+        <div class="link-grid">
+          <div class="link-col reveal">
+            <h3>代码与镜像</h3>
+            <a href="https://github.com/Ly-Systems-Lab" target="_blank" rel="noopener">GitHub · Ly-Systems-Lab ↗</a>
+            <a href="https://gitee.com/LY115LY" target="_blank" rel="noopener">Gitee 镜像 · LY115LY ↗</a>
+            <a href="https://github.com/Ly-Systems-Lab/HITL-RAG-Framework" target="_blank" rel="noopener">RAGBox / HITL RAG ↗</a>
+          </div>
+          <div class="link-col reveal" style="--d:60ms">
+            <h3>三件套</h3>
+            <a href="https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture" target="_blank" rel="noopener">总蓝图 · Architecture ↗</a>
+            <a href="https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge" target="_blank" rel="noopener">控制面 · WeCom-Bridge ↗</a>
+            <a href="https://github.com/Ly-Systems-Lab/Agent-Ops-Edge-Hub" target="_blank" rel="noopener">数据面 · Edge-Hub ↗</a>
+            <a href="https://github.com/Ly-Systems-Lab/Agent-Ops-P4-Terminal" target="_blank" rel="noopener">端侧示例 · P4-Terminal ↗</a>
+          </div>
+          <div class="link-col reveal" style="--d:120ms">
+            <h3>实证与契约</h3>
+            <a href="https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge/blob/main/docs/feedback/README.md" target="_blank" rel="noopener">真实用户反馈 ↗</a>
+            <a href="https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge/blob/main/docs/field-reports/README.md" target="_blank" rel="noopener">外部接入记录 ↗</a>
+            <a href="https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture/blob/main/docs/manifesto.md" target="_blank" rel="noopener">协同宣言 ↗</a>
+          </div>
+        </div>
+
+        <p class="author-close reveal">不画没落地的饼，不放跑不通的数。以上所有，欢迎随时核验。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-bottom">
+      <span>© <span data-year>2026</span> Ly-Systems-Lab</span>
+      <span><a href="index.html">← 回到总蓝图</a></span>
+      <span>总蓝图 CC BY 4.0 · 代码 Apache-2.0</span>
+    </div>
+  </footer>
+
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>

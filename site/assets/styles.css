@@ -1455,6 +1455,16 @@ h2 {
   letter-spacing: .04em;
 }
 
+.footer-author {
+  color: var(--cyan-soft);
+  border-bottom: 1px solid rgba(56, 189, 248, .25);
+  transition: color .2s, border-color .2s;
+}
+.footer-author:hover {
+  color: var(--cyan);
+  border-bottom-color: var(--cyan);
+}
+
 /* ── SVG 通用样式 ───────────────────────────────────────────── */
 
 .svg-kicker {
