@@ -2,7 +2,7 @@
 
 **A distributed agent-orchestration specification: crossing the digital–physical boundary — one person, commanding a team of agents, driving countless physical nodes.**
 
-🔗 **The trio** · [🔭 Blueprint (this repo)](https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture) · [🧠 Control plane · WeCom-Bridge](https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge) · [🔌 Data plane · Edge-Hub](https://github.com/Ly-Systems-Lab/Agent-Ops-Edge-Hub)
+🔗 **The trio** · [🔭 Blueprint (this repo)](https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture) · [🧠 Control plane · Nexus](https://github.com/Ly-Systems-Lab/Agent-Ops-Nexus) · [🔌 Data plane · Edge-Hub](https://github.com/Ly-Systems-Lab/Agent-Ops-Edge-Hub)
 
 This repository is the **blueprint** of the Agent Ops trio. It contains **documentation plus a static showcase site — no code**.
 It answers *why the system is shaped this way*, not *how to install it*.
@@ -17,7 +17,7 @@ It answers *why the system is shaped this way*, not *how to install it*.
 | Repository | Plane | In one sentence | Status |
 |---|---|---|---|
 | **This repo** · [`Agent-Ops-Architecture`](https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture) | **Blueprint** | A distributed agent-orchestration spec: crossing the digital–physical boundary, plus the manifesto and the human-agent conventions | Public |
-| [`Agent-Ops-WeCom-Bridge`](https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge) | **Control plane** · human ⇄ agent | Turns WeCom into an agent cockpit: streaming interaction, progress control, permission interception | Public |
+| [`Agent-Ops-Nexus`](https://github.com/Ly-Systems-Lab/Agent-Ops-Nexus) | **Control plane** · human ⇄ agent | Turns WeCom into an agent cockpit: streaming interaction, progress control, permission interception | Public |
 | [`Agent-Ops-Edge-Hub`](https://github.com/Ly-Systems-Lab/Agent-Ops-Edge-Hub) | **Data plane** · agent ⇄ physical world | An MQTT-based edge bus that turns agent intent into real device actions | Public |
 
 The control plane and the data plane are **fully decoupled** — they never call each other, they only share one set of conventions.
@@ -67,7 +67,7 @@ and physical devices can all interoperate on a thin layer of gates and audit tra
 
 🖼️ **Screenshot gallery** · [Multi-device control receipts / local Windows work / edge alerts →](docs/showcase/README.md)
 
-💬 **Real user feedback** · [People who built it from the public docs and posted their receipts →](https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge/blob/main/docs/feedback/README.md)
+💬 **Real user feedback** · [People who built it from the public docs and posted their receipts →](https://github.com/Ly-Systems-Lab/Agent-Ops-Nexus/blob/main/docs/feedback/README.md)
 (control-plane receipts so far; the data-plane slot is reserved — if you are building a body for your AI, we'd love to hear from you!)
 
 > 🌐 Videos and screenshot captions are in Chinese (the primary audience).
@@ -140,7 +140,7 @@ The acceptance test is one sentence: **unplug the network — can the device sti
 | [docs/architecture.md](docs/architecture.md) | Panorama: cloud/edge/end, star topology, role table, known limits |
 | [docs/conventions.md](docs/conventions.md) | Five conventions and the interaction baseline |
 
-> 📄 **Someone has already built one** → [external integration reports](https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge/blob/main/docs/field-reports/README.md):
+> 📄 **Someone has already built one** → [external integration reports](https://github.com/Ly-Systems-Lab/Agent-Ops-Nexus/blob/main/docs/field-reports/README.md):
 > OpenCode, Codex and DeepSeek Harness — with no knowledge of each other — each started from this same documentation
 > and filled in the same six runner adapter points, each with its own answer.
 > **"The conventions are portable" is not our claim; it is what they independently converged on.**

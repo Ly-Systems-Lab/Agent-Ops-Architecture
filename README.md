@@ -2,7 +2,7 @@
 
 **分布式 Agent 编排规范：跨越数字与物理边界 —— 一个人，指挥一支 AI 团队，驱动无数物理节点。**
 
-🔗 **三件套** · [🔭 总蓝图（本仓）](https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture) · [🧠 控制面 · WeCom-Bridge](https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge) · [🔌 数据面 · Edge-Hub](https://github.com/Ly-Systems-Lab/Agent-Ops-Edge-Hub)
+🔗 **三件套** · [🔭 总蓝图（本仓）](https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture) · [🧠 控制面 · Nexus](https://github.com/Ly-Systems-Lab/Agent-Ops-Nexus) · [🔌 数据面 · Edge-Hub](https://github.com/Ly-Systems-Lab/Agent-Ops-Edge-Hub)
 
 > 这是 **Agent Ops 三件套**里的「总蓝图」—— **只有文档与一个静态展台，没有代码**。
 >
@@ -32,7 +32,7 @@
 
 🖼️ **实拍图集** · [多设备控制回显 / Windows 本地工作 / 端侧预警推送 →](docs/showcase/README.md)
 
-💬 **真实用户反馈区** · [照着公开的这套搭起来的人，自己交上来的作业 →](https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge/blob/main/docs/feedback/README.md)
+💬 **真实用户反馈区** · [照着公开的这套搭起来的人，自己交上来的作业 →](https://github.com/Ly-Systems-Lab/Agent-Ops-Nexus/blob/main/docs/feedback/README.md)
 （目前是控制面的回执；数据面与物理设备联动的反馈区正虚位以待，有想给自己AI造身体的用户，欢迎你们反馈！）
 
 ---
@@ -42,7 +42,7 @@
 | 仓库 | 面 | 一句话 | 状态 |
 |---|---|---|---|
 | **本仓** · [`Agent-Ops-Architecture`](https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture) | **总蓝图** | 分布式 Agent 编排规范：跨越数字与物理边界；《协同宣言》与人机协同约定 | 已公开 |
-| [`Agent-Ops-WeCom-Bridge`](https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge) | **控制面** · 人 ⇄ Agent | 把企业微信变成 Agent 的调度台：流式交互、进度管控、权限拦截 | 已公开 |
+| [`Agent-Ops-Nexus`](https://github.com/Ly-Systems-Lab/Agent-Ops-Nexus) | **控制面** · 人 ⇄ Agent | 把企业微信变成 Agent 的调度台：流式交互、进度管控、权限拦截 | 已公开 |
 | [`Agent-Ops-Edge-Hub`](https://github.com/Ly-Systems-Lab/Agent-Ops-Edge-Hub) | **数据面** · Agent ⇄ 物理世界 | 基于 MQTT 的边缘通信底座：把 Agent 的意图转成设备的真实动作 | 已公开 |
 
 **控制面与数据面彻底解耦** —— 两个仓之间不互相调用，只共享同一套约定
@@ -146,7 +146,7 @@ flowchart LR
 这不是"我们希望你这么做"，是它已经发生过：
 
 - 📄 **三个 Agent 各自只拿同一份文档从零接入**，互不知情，却把同一套「6 个适配点」
-  填成了各自的答案（[外部接入记录](https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge/blob/main/docs/field-reports/README.md)）。
+  填成了各自的答案（[外部接入记录](https://github.com/Ly-Systems-Lab/Agent-Ops-Nexus/blob/main/docs/field-reports/README.md)）。
   其中一个（DeepSeek Harness）接入之后**又把新版收回去了一次**，自己那半边一处没丢。
 
 > 判据：**把文档交给一个没读过我们代码的 Agent，它能不能在自己的技术栈上跑通那五条约定？**
@@ -188,7 +188,7 @@ flowchart LR
 | 5 | 全景架构长什么样 | [**全景架构**](docs/architecture.md) |
 | 6 | 想照抄一套能用的规矩 | [**五条协同约定**](docs/conventions.md) |
 
-> 📄 **已经有人照着接过了**：[外部接入记录 →](https://github.com/Ly-Systems-Lab/Agent-Ops-WeCom-Bridge/blob/main/docs/field-reports/README.md)
+> 📄 **已经有人照着接过了**：[外部接入记录 →](https://github.com/Ly-Systems-Lab/Agent-Ops-Nexus/blob/main/docs/field-reports/README.md)
 > —— OpenCode、Codex 与 DeepSeek Harness 三个 Agent 互不知情，各自只拿同一份文档从零接入，
 > 却把同一套「6 个运行器适配点」填成了各自的答案。**「约定是通用的」不是我们说的，是它们自己撞出来的。**
 
