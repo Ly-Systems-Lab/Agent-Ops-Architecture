@@ -2,9 +2,9 @@
 
 **A distributed agent-orchestration specification: crossing the digital–physical boundary — one person, commanding a team of agents, driving countless physical nodes.**
 
-🔗 **The trio** · [🔭 Blueprint (this repo)](https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture) · [🧠 Control plane · Nexus](https://github.com/Ly-Systems-Lab/Agent-Ops-Nexus) · [🔌 Data plane · Edge-Hub](https://github.com/Ly-Systems-Lab/Agent-Ops-Edge-Hub)
+🔗 **The AO system** · [🔭 Blueprint (this repo)](https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture) · [🧠 Control plane · Nexus](https://github.com/Ly-Systems-Lab/Agent-Ops-Nexus) · [🔌 Data plane · Edge-Hub](https://github.com/Ly-Systems-Lab/Agent-Ops-Edge-Hub)
 
-This repository is the **blueprint** of the Agent Ops trio. It contains **documentation plus a static showcase site — no code**.
+This repository is the **blueprint** of the AO system. It contains **documentation plus a static showcase site — no code**.
 It answers *why the system is shaped this way*, not *how to install it*.
 
 > 📄 The detailed documents are written in Chinese (the primary audience).
@@ -12,7 +12,7 @@ It answers *why the system is shaped this way*, not *how to install it*.
 
 ---
 
-## The trio
+## The AO system
 
 | Repository | Plane | In one sentence | Status |
 |---|---|---|---|
@@ -76,7 +76,7 @@ and physical devices can all interoperate on a thin layer of gates and audit tra
 
 ## What it solves
 
-The trio is **modular**: each plane stands alone, because the pain lives in a different place.
+The AO system is **modular**: each plane stands alone, because the pain lives in a different place.
 
 | Plane | Who it's for | What it replaces |
 |---|---|---|

@@ -1,10 +1,26 @@
-# Agent-Ops-Architecture
+<p align="center">
+  <a href="https://ly-systems-lab.github.io/Agent-Ops-Architecture/">
+    <img src="assets/banner.jpg" alt="AO · Architecture" width="100%">
+  </a>
+</p>
 
-**分布式 Agent 编排规范：跨越数字与物理边界 —— 一个人，指挥一支 AI 团队，驱动无数物理节点。**
+<h1 align="center">Agent-Ops-Architecture</h1>
 
-🔗 **三件套** · [🔭 总蓝图（本仓）](https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture) · [🧠 控制面 · Nexus](https://github.com/Ly-Systems-Lab/Agent-Ops-Nexus) · [🔌 数据面 · Edge-Hub](https://github.com/Ly-Systems-Lab/Agent-Ops-Edge-Hub)
+<p align="center"><b>分布式 Agent 编排规范：跨越数字与物理边界 —— 一个人，指挥一支 AI 团队，驱动无数物理节点</b></p>
 
-> 这是 **Agent Ops 三件套**里的「总蓝图」—— **只有文档与一个静态展台，没有代码**。
+<p align="center">
+  <a href="LICENSE"><img alt="License: CC BY 4.0" title="文档许可：CC BY 4.0" src="https://img.shields.io/badge/license-CC--BY--4.0-2E7D32?style=flat-square"></a>
+  <a href="https://ly-systems-lab.github.io/Agent-Ops-Architecture/"><img alt="Web: live showcase" title="在线总展台" src="https://img.shields.io/badge/web-live%20showcase-6A1B9A?style=flat-square"></a>
+  <a href="docs/"><img alt="Docs: 6" title="六篇文档：问题 → 信念 → 愿景 → 应用形态 → 结构 → 判据" src="https://img.shields.io/badge/docs-6-0A7EA4?style=flat-square"></a>
+  <a href="docs/manifesto.md"><img alt="Manifesto" title="《协同宣言》" src="https://img.shields.io/badge/manifesto-read-4B67B4?style=flat-square"></a>
+  <a href="docs/architecture.md"><img alt="Architecture: full picture" title="全景架构" src="https://img.shields.io/badge/architecture-full%20picture-3776AB?style=flat-square"></a>
+  <a href="https://github.com/Ly-Systems-Lab/Agent-Ops-Nexus/blob/main/docs/field-reports/README.md"><img alt="Field reports: 3 agents" title="外部接入记录：3 个 Agent 互不知情、各自接入" src="https://img.shields.io/badge/field%20reports-3%20agents-4B67B4?style=flat-square"></a>
+  <a href="README.en.md"><img alt="English: summary" title="English summary" src="https://img.shields.io/badge/English-summary-lightgrey?style=flat-square"></a>
+</p>
+
+🔗 **AO 系统** · [🔭 总蓝图（本仓）](https://github.com/Ly-Systems-Lab/Agent-Ops-Architecture) · [🧠 控制面 · Nexus](https://github.com/Ly-Systems-Lab/Agent-Ops-Nexus) · [🔌 数据面 · Edge-Hub](https://github.com/Ly-Systems-Lab/Agent-Ops-Edge-Hub)
+
+> 这是 **AO 系统**里的「总蓝图」—— **只有文档与一个静态展台，没有代码**。
 >
 > 它回答两个正在合并的问题：**当 AI 开始需要一具身体，这具身体该怎么接？**
 > **当一个人手上有一支 Agent 团队和一堆设备，谁说了算、怎么留痕？**
@@ -37,7 +53,7 @@
 
 ---
 
-## 三件套
+## AO 系统
 
 | 仓库 | 面 | 一句话 | 状态 |
 |---|---|---|---|
@@ -93,13 +109,13 @@ flowchart LR
 我们把它写成四条可证伪的判据 —— **可发现、可预演、可归责、可拦截**：
 [**人能用，AI 也能用**](docs/agent-native-apps.md)。
 
-> 这三件套本身，就是按这四条判据做的。
+> AO 系统本身，就是按这四条判据做的。
 
 ---
 
 ## 它解决了什么问题
 
-三件套**可以单独用，也可以合起来用** —— 因为痛点不在同一个地方。
+AO 系统**可以单独用，也可以合起来用** —— 因为痛点不在同一个地方。
 
 | 面 | 替谁解决什么 | 没有它的时候 |
 |---|---|---|
