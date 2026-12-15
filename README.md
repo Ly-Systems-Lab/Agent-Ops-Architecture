@@ -46,7 +46,7 @@
 
 🔭 **在线总展台** · [1 分钟看懂 → 为什么这么做 → 我们要留下什么，一页看完 →](https://ly-systems-lab.github.io/Agent-Ops-Architecture/)
 
-🖼️ **实拍图集** · [多设备控制回显 / Windows 本地工作 / 端侧预警推送 →](docs/showcase/README.md)
+🖼️ **实拍图集** · [多设备控制回显 / Windows 本地工作 / 定时主动推送 / 群成员构成 →](docs/showcase/README.md)
 
 💬 **真实用户反馈区** · [照着公开的这套搭起来的人，自己交上来的作业 →](https://github.com/Ly-Systems-Lab/Agent-Ops-Nexus/blob/main/docs/feedback/README.md)
 （目前是控制面的回执；数据面与物理设备联动的反馈区正虚位以待，有想给自己AI造身体的用户，欢迎你们反馈！）
